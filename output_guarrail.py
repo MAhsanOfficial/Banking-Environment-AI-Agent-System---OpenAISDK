@@ -1,7 +1,7 @@
 from agents import Agent, output_guardrail, RunContextWrapper, GuardrailFunctionOutput, Runner
 from typing import Any
 from pydantic import BaseModel, Field
-from handoff_agents import model
+from config import model
 
 
 class Check_Res_Class(BaseModel):

@@ -1,28 +1,17 @@
-from agents import Agent,Runner,OpenAIChatCompletionsModel,AsyncOpenAI,set_tracing_disabled,enable_verbose_stdout_logging, InputGuardrailTripwireTriggered, OutputGuardrailTripwireTriggered
-import os 
-from dotenv import load_dotenv
+from agents import Agent,Runner,set_tracing_disabled, InputGuardrailTripwireTriggered, OutputGuardrailTripwireTriggered
 import rich
 from input_guardrail import check_slangs
 from my_tools import generate_customer_token, identify_banking_purpose
 from handoff_agents import account_agent, transfer_agent, loan_agent
 
-load_dotenv()
+from config import model
+
+
+
 set_tracing_disabled(disabled=True)
-enable_verbose_stdout_logging()
-
-gemini_api_key =  os.getenv("GEMINI_API_KEY")
+# enable_verbose_stdout_logging()
 
 
-
-provider  = AsyncOpenAI(
-    api_key= gemini_api_key,
-    base_url="https://generativelanguage.googleapis.com/v1beta/openai/"
-)
-
-model = OpenAIChatCompletionsModel(
-    model = "gemini-2.0-flash",
-    openai_client=provider
-)
 
 
 agent = Agent(

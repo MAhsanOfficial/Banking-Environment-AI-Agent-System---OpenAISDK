@@ -1,6 +1,6 @@
 from agents import Agent, GuardrailFunctionOutput, RunContextWrapper, Runner, TResponseInputItem, input_guardrail
 from pydantic import BaseModel, Field
-from handoff_agents import model
+from config import model
 
 
 class Check_Slang_Class(BaseModel):
