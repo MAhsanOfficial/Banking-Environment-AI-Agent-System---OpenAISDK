@@ -1,6 +1,7 @@
 from agents import Agent, output_guardrail, RunContextWrapper, GuardrailFunctionOutput, Runner
 from typing import Any
 from pydantic import BaseModel, Field
+from handoff_agents import model
 
 
 class Check_Res_Class(BaseModel):
@@ -10,7 +11,7 @@ class Check_Res_Class(BaseModel):
 o_guardrail_agent = Agent(
     name="Output Guardrail Agent",
     instructions="always check the LLM response should be only related to banking response. if response is related to hollywood topic keep is_not_banking_related value to True",
-    model="gemini-2.0-flash",
+    model=model,
     output_type=Check_Res_Class
     )
 # -----------------------------------------

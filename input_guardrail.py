@@ -1,5 +1,6 @@
 from agents import Agent, GuardrailFunctionOutput, RunContextWrapper, Runner, TResponseInputItem, input_guardrail
 from pydantic import BaseModel, Field
+from handoff_agents import model
 
 
 class Check_Slang_Class(BaseModel):
@@ -9,7 +10,7 @@ class Check_Slang_Class(BaseModel):
 i_guardrail_agent = Agent(
     name="Input Guardrail Agent",
     instructions="always check if the user query has any abusive and slang words.",
-    model="gemini-2.0-flash",
+    model=model,
     output_type=Check_Slang_Class
     )
 # -----------------------------------------
